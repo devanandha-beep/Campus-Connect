@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ club.name }} | Campus Connect{% endblock %}
+{% block content %}
+<div class="detail-panel"><span class="tag">{{ club.get_category_display }}</span><h1>{{ club.name }}</h1><p class="lead">{{ club.description }}</p><p><strong>Meeting day:</strong> {{ club.meeting_day|default:"To be announced" }}</p>
+{% if user.is_authenticated %}
+  {% if joined %}<form method="post" action="{% url 'leave_club' club.pk %}">{% csrf_token %}<button class="btn btn-outline" type="submit">Leave club</button></form>
+  {% else %}<form method="post" action="{% url 'join_club' club.pk %}">{% csrf_token %}<button class="btn" type="submit">Join this club</button></form>{% endif %}
+{% else %}<a class="btn" href="{% url 'login' %}">Login to join</a>{% endif %}
+</div>
+<section class="section-heading"><div><p class="eyebrow">CLUB CALENDAR</p><h2>Events by this club</h2></div></section>
+<div class="cards">{% for event in club.events.all %}<article class="card"><span class="tag">{{ event.event_date|date:"d M Y" }}</span><h3>{{ event.title }}</h3><p>{{ event.venue }}</p><p>{{ event.description|truncatewords:20 }}</p></article>{% empty %}<div class="empty">This club has not posted any events yet.</div>{% endfor %}</div>
+{% endblock %}
