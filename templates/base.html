@@ -1,0 +1,28 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Campus Connect{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <script defer src="{% static 'js/validation.js' %}"></script>
+</head>
+<body>
+<header class="navbar">
+  <a class="brand" href="{% url 'home' %}">Campus<span>Connect</span></a>
+  <nav>
+    <a href="{% url 'club_list' %}">Clubs</a><a href="{% url 'event_list' %}">Events</a>
+    {% if user.is_authenticated %}
+      <a href="{% url 'dashboard' %}">Dashboard</a><a href="{% url 'profile' %}">Profile</a>
+      <form class="inline-form" method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="nav-button" type="submit">Logout</button></form>
+    {% else %}
+      <a href="{% url 'login' %}">Login</a><a class="nav-cta" href="{% url 'signup' %}">Join us</a>
+    {% endif %}
+  </nav>
+</header>
+<main class="page">
+  {% if messages %}<div class="messages">{% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+<footer><p>Campus Connect · Bringing college clubs together</p></footer>
+</body></html>

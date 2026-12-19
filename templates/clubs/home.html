@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Campus Connect | Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">YOUR CAMPUS. YOUR COMMUNITY.</p>
+    <h1>Find your people.<br><em>Build something together.</em></h1>
+    <p class="lead">Discover college clubs, meet students with shared interests and take part in events that make campus life memorable.</p>
+    <div class="actions"><a class="btn" href="{% url 'club_list' %}">Explore clubs</a><a class="text-link" href="{% url 'event_list' %}">See upcoming events →</a></div>
+  </div>
+  <div class="hero-art"><div class="art-card"><span>CC</span><strong>One campus.<br>Many possibilities.</strong><small>Connect · Create · Collaborate</small></div><div class="bubble bubble-one">✦</div><div class="bubble bubble-two">+</div></div>
+</section>
+<section class="section-heading"><div><p class="eyebrow">GET INVOLVED</p><h2>Explore our clubs</h2></div><a class="text-link" href="{% url 'club_list' %}">View all clubs →</a></section>
+<div class="cards">
+{% for club in clubs %}<article class="card"><span class="tag">{{ club.get_category_display }}</span><h3>{{ club.name }}</h3><p>{{ club.description|truncatewords:22 }}</p><a class="text-link" href="{% url 'club_detail' club.pk %}">Discover club →</a></article>
+{% empty %}<div class="empty">No clubs have been added yet. Ask an administrator to add clubs.</div>{% endfor %}
+</div>
+<section class="section-heading"><div><p class="eyebrow">WHAT'S HAPPENING</p><h2>Upcoming events</h2></div><a class="text-link" href="{% url 'event_list' %}">All events →</a></section>
+<div class="cards">
+{% for event in events %}<article class="card event-card"><span class="tag">{{ event.event_date|date:"d M Y" }}</span><h3>{{ event.title }}</h3><p>{{ event.club.name }} · {{ event.venue }}</p><p>{{ event.description|truncatewords:18 }}</p></article>
+{% empty %}<div class="empty">No upcoming events yet.</div>{% endfor %}
+</div>
+{% endblock %}

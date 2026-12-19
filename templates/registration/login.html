@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Login | Campus Connect{% endblock %}
+{% block content %}
+<div class="form-wrap"><p class="eyebrow">WELCOME BACK</p><h1>Login to Campus Connect</h1><p>Continue exploring your campus community.</p>
+<form method="post" class="form-card" data-validate>{% csrf_token %}{{ form.as_p }}{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}<button class="btn" type="submit">Login</button><p class="form-foot">New here? <a href="{% url 'signup' %}">Create an account</a></p></form></div>
+{% endblock %}
